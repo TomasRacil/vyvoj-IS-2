@@ -23,7 +23,7 @@ Nejprve musíme "sestavit počítač" – tedy přidělit mu RAM, procesor a dis
    * **Name:** `myserver` (nebo libovolné jméno bez mezer).  
    * **Folder:** Nechte výchozí.  
    * **ISO Image:** Klikněte na roletku -> *Other...* -> Najděte váš stažený `.iso` soubor.  
-   * **Důležité:** Políčko **Proceed with Unattended Installation** nechte nezaškrknuté. Chceme si instalaci projít ručně, abychom viděli, co děláme.  
+   * **Důležité:** Políčko **Proceed with Unattended Installation** nechte nezaškrtnuté. Chceme si instalaci projít ručně, abychom viděli, co děláme. *(Ve starších verzích VirtualBox 7.0/7.1 se políčko jmenuje **Skip Unattended Installation** – v tom případě ho naopak **zaškrtněte**.)*  
 4. Klikněte na **Next**.  
 5. **Hardware:**  
    * **Base Memory (RAM):** Nastavte alespoň **2048 MB** (2 GB). Pokud máte v PC 16 GB RAM a více, dejte klidně 4096 MB. Méně než 2 GB může způsobit pomalou instalaci.  
@@ -55,7 +55,7 @@ Nyní stroj zapneme a provedeme instalaci.
    * *Proč ne čeština?* V IT světě se chyby řeší v angličtině. Hledat na Googlu "chyba segmentace" je peklo, hledat "segmentation fault" vám dá řešení hned.  
 2. **Keyboard configuration:** Nechte English (US) nebo změňte na Czech. Potvrďte **Done**.  
 3. **Choose type of install:** Nechte `Ubuntu Server`. (Verze "minimized" je fajn, ale chybí v ní některé nástroje, které budeme potřebovat).  
-4. **Network connections:** Měli byste vidět `eth0` a IP adresu (např. `10.0.2.15`). To znamená, že VirtualBox (NAT) funguje. Dejte **Done**.  
+4. **Network connections:** Měli byste vidět `enp0s3` (nebo `eth0`) a IP adresu (např. `10.0.2.15`). To znamená, že VirtualBox (NAT) funguje. Dejte **Done**.  
 5. **Configure proxy:** Nechte prázdné. **Done**.  
 6. **Configure Ubuntu archive mirror:** Nechte výchozí adresu. **Done**.  
 7. **Storage configuration (Dělení disku):**  
@@ -105,10 +105,10 @@ Pokud vidíte text `student@myserver:~$`, jste připojení.
 Zkuste zadat tento příkaz pro ověření, že běží SSH server:
 
 ```shell
-systemctl status ssh
+systemctl status ssh.socket
 ```
 
-* Měli byste vidět zelené kolečko a text `inactive (dead)`.  
+* Měli byste vidět zelené kolečko a text `active (listening)` (Ubuntu 24.04+ používá socket aktivaci – služba `ssh.service` ukazuje `inactive (dead)` až do prvního připojení, což je v pořádku).  
 * Výpis opustíte stisknutím klávesy `q`.
 
 Dále ověřte IP adresu:
@@ -135,11 +135,12 @@ Při vytváření virtuálky jste nastavovali počet procesorů a velikost RAM. 
 
 ### 2. Úkol: Hello Internet
 Virtuální stroj by měl mít přes NAT přístup k internetu. Ověříme to instalací malého nástroje.
-* **Zadání:** Aktualizujte seznam balíčků a nainstalujte program `neofetch`. Poté ho spusťte.
+* **Zadání:** Aktualizujte seznam balíčků a nainstalujte program `fastfetch` (moderní nástroj pro výpis systémových informací; na Ubuntu 26.04 nahradil dřívější `neofetch`). Poté ho spusťte.
 * **Příkazy:**
     1.  `sudo apt update` (tím si server stáhne seznam nejnovějších verzí softwaru).
-    2.  `sudo apt install neofetch` (samotná instalace).
-    3.  `neofetch`
+    2.  `sudo apt install fastfetch` (samotná instalace).
+    3.  `fastfetch`
+* *(Poznámka: Pokud používáte starší Ubuntu 24.04 LTS, nainstalujte místo toho `neofetch` nebo `htop`.)*
 
 ---
 
@@ -165,4 +166,4 @@ Pokud máte fyzický přístup k počítači (v našem případě k oknu Virtual
 
 ---
 
-**Co dál?** Nyní server běží, ale je ve VirtualBox okně. V další lekci ([02. Síťování](../02-sitovani-port-forwarding) si nastavíme síť tak, abychom se k němu mohli připojit pohodlně z našeho hostitelského počítače.
+**Co dál?** Nyní server běží, ale je ve VirtualBox okně. V další lekci ([02. Síťování](../02-sitovani-port-forwarding)) si nastavíme síť tak, abychom se k němu mohli připojit pohodlně z našeho hostitelského počítače.

@@ -49,15 +49,21 @@ Vzniknou dva soubory (obvykle v `~/.ssh/`):
 
 Musíme dostat obsah `id_ed25519.pub` do souboru `~/.ssh/authorized_keys` na serveru. Tím serveru říkáme: *"Tento veřejný klíč patří uživateli Student, pouštěj každého, kdo prokáže vlastnictví odpovídajícího privátního klíče."*
 
-### **Varianta A: Automaticky (Linux/Mac/nový Windows)**
+### **Varianta A: Automaticky (Linux / macOS / Git Bash na Windows)**
 
-Pokud máte příkaz `ssh-copy-id` (nebo Windows s OpenSSH):
+Pokud používáte Linux, macOS nebo Git Bash na Windows (vestavěný OpenSSH v PowerShellu příkaz `ssh-copy-id` nemá):
 
 ```shell
 ssh-copy-id -p 2222 student@127.0.0.1
 ```
 
 *Zadáte naposledy heslo a klíč se přenese.*
+
+Pokud používáte **Windows PowerShell**, můžete veřejný klíč nahrát jedním příkazem takto:
+
+```powershell
+type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh -p 2222 student@127.0.0.1 "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys"
+```
 
 ### **Varianta B: Ručně (Univerzální)**
 
@@ -94,14 +100,16 @@ Teď, když máme klíče, zakážeme hesla úplně. Tím zamezíme útokům há
 2. Najděte (Ctrl+W) řádek `PasswordAuthentication` a změňte ho na:  
    `PasswordAuthentication no`
 
-3. **Důležité:** V novějších systémech (např. Ubuntu 22.04+) může být na konci souboru řádek `Include /etc/ssh/sshd_config.d/*.conf`. Ten způsobí, že se načtou další konfigurační soubory, které mohou naše nastavení přepsat. Pro jistotu tento řádek zakomentujte přidáním `#` na začátek:
+3. **Důležité:** V novějších systémech (např. Ubuntu 22.04+) bývá hned na začátku souboru řádek `Include /etc/ssh/sshd_config.d/*.conf`. Ten způsobí, že se načtou další konfigurační soubory (např. `50-cloud-init.conf`), které mohou naše nastavení přepsat (OpenSSH bere první shodu). Pro jistotu tento řádek zakomentujte přidáním `#` na začátek:
    `#Include /etc/ssh/sshd_config.d/*.conf`
 
 4. Uložte (`Ctrl+O`, `Enter`) a ukončete (`Ctrl+X`).  
-5. Restartujte službu:
+5. Restartujte službu a ověřte účinnou konfiguraci:
    ```bash
    sudo systemctl restart ssh
+   sudo sshd -T | grep passwordauthentication
    ```
+   *(Musí vypsat `passwordauthentication no`.)*
 
 *Pozor: Nyní se na server dostane jen ten, kdo má privátní klíč! Pokud ho ztratíte, jste ze serveru navždy zamčeni.*
 
@@ -160,13 +168,13 @@ Zabezpečení SSH klíčem je silné, ale co když vám někdo ukradne notebook 
   * **Postup (Nápověda):**
       * Nainstalujte na serveru `libpam-google-authenticator`.
       * Spusťte `google-authenticator` a naskenujte QR kód do mobilu.
-      * Upravte `/etc/pam.d/sshd` (přidejte `auth required pam_google_authenticator.so`) a `/etc/ssh/sshd_config` (hledejte `KbdInteractiveAuthentication`, `AuthenticationMethods`, `ChallengeResponseAuthentication`, `PubkeyAuthentication`, `UsePAM`).
+      * Upravte `/etc/pam.d/sshd` (přidejte `auth required pam_google_authenticator.so`) a `/etc/ssh/sshd_config` (hledejte `KbdInteractiveAuthentication`, `AuthenticationMethods`, `PubkeyAuthentication`, `UsePAM`; starší `ChallengeResponseAuthentication` je v novějším OpenSSH nahrazeno právě `KbdInteractiveAuthentication`).
   * **Cíl:** Po zadání příkazu `ssh myserver` se vás server zeptá na `Verification code:`. Bez mobilu se nepřipojíte.
   * **Tip: Problémy se synchronizací času**
     * Jednorázové kódy (TOTP) jsou závislé na přesném čase. Pokud se čas serveru a vašeho telefonu liší o více než minutu, kódy nebudou fungovat.
-    * Pokud máte problémy, synchronizujte čas na serveru:
+    * Ubuntu Server synchronizuje čas automaticky pomocí `systemd-timesyncd`. Stav ověříte a případně zapnete příkazy:
       ```bash
-      sudo apt update
-      sudo apt install ntpdate
-      sudo ntpdate pool.ntp.org
+      timedatectl status
+      sudo timedatectl set-ntp true
       ```
+      *(Pokud byste někdy potřebovali jednorázovou ruční synchronizaci, balíček se na Ubuntu 26.04 jmenuje `ntpsec-ntpdate` místo starého `ntpdate` – před jeho spuštěním je nutné dočasně zastavit `systemd-timesyncd`.)*

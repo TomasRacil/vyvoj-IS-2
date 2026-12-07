@@ -6,7 +6,7 @@ Tato kapitola pokrývá architekturu, historii, klíčové hráče na trhu a pro
 
 ## **0. Historie: Kdo to vymyslel?**
 
-Možná si myslíte, že virtualizaci není zas tak stará technologie, ale to je omyl. Virtualizace je starší než sám internet.
+Možná si myslíte, že virtualizace není zas tak stará technologie, ale to je omyl. Virtualizace je starší než sám internet.
 
 ### **60. léta: IBM a Mainframy**
 
@@ -99,7 +99,7 @@ Dlouholetý král virtualizace. Jejich produkt **VMware vSphere (ESXi)** je stan
 
 * **Aktuální situace (2023/2024):** Společnost Broadcom koupila VMware a radikálně změnila licencování. Zrušili trvalé licence (koupím jednou a mám) a zavedli drahé předplatné.  
 * **Dopad:** Mnoho firem nyní hledá levnější alternativy (migrace na Hyper-V nebo Proxmox).  
-* **Produkty:** ESXi (server), Workstation (desktop - nyní zdarma pro osobní použití!).
+* **Produkty:** ESXi (server), Workstation (desktop - nyní zdarma pro osobní i komerční použití!).
 
 ### **Microsoft Hyper-V**
 
@@ -119,7 +119,7 @@ Open-source řešení, které je součástí Linuxového jádra. KVM dělá z Li
 
 Nástroj, který budeme používat my. Je skvělý na výuku, protože je zdarma a multiplatformní.
 
-* **Licenční past (Extension Pack):** Pozor! Samotný VirtualBox je GPL (zdarma). Ale **Extension Pack** (podpora USB 3.0, RDP, šifrování) je zdarma **pouze pro osobní a výukové účely**.  
+* **Licenční past (Extension Pack):** Pozor! Samotný VirtualBox je GPL (zdarma). Ale **Extension Pack** (podpora RDP, šifrování disků, NVMe, PXE boot) je zdarma **pouze pro osobní a výukové účely**.  
 * **Varování:** Pokud si Extension Pack nainstalujete ve firmě bez zaplacení licence, Oracle vás může zažalovat (a dělá to).
 
 ## **5. Kontejnerizace vs. Virtualizace (Stručně)**

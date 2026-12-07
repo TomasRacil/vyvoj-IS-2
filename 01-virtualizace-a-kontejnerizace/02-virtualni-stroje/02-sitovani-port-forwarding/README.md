@@ -11,7 +11,7 @@ VirtualBox se chová jako virtuální router. Nabízí několik režimů zapojen
 * **Jak to funguje:** VM je schovaná za vaším PC. Má přístup ven (internet funguje), ale **zvenku se na ni nikdo nedostane** (ani váš hostitelský PC).  
 * **Analogie:** VM je jako zařízení v domácí síti, váš PC je router.  
 * **Výhoda:** Bezpečné, funguje vždy (škola, doma, kavárna).  
-* **Nevýhoda:** Musíte ručně otevírat porty (Port Forwarding), abyste se p5ipojili.
+* **Nevýhoda:** Musíte ručně otevírat porty (Port Forwarding), abyste se připojili.
 
 ### **2. Bridged Adapter (Most)**
 
@@ -34,7 +34,7 @@ Chceme, aby platilo:
 
 ### **Postup**
 
-1. Vypněte virtuální stroj (`poweroff`).  
+1. Vypněte virtuální stroj (`sudo poweroff`). *(Port Forwarding lze ve VirtualBoxu přidat i za běhu VM, ale vypnutí je přehlednější.)*  
 2. Ve VirtualBoxu klikněte na **Settings** -> **Network**.  
 3. Ujistěte se, že **Adapter 1** je **NAT**.  
 4. Rozklikněte **Advanced** -> tlačítko **Port Forwarding**.  
@@ -110,4 +110,4 @@ Když spouštíte server, můžete mu říct, na kterých síťových kartách m
     `python3 -m http.server --bind 127.0.0.1 9000`
 3.  Zkuste se na něj připojit z prohlížeče přes port forwarding (`http://localhost:9999`).
 4.  **Výsledek:** Nepůjde to. Spojení bude odmítnuto.
-5.  **Vysvětlení:** Port forwarding přichází na síťovou kartu `eth0` (10.0.2.15). Váš server ale tuto kartu ignoruje a "poslouchá" jen na vnitřním `lo` (127.0.0.1). Proto ho VirtualBox router nemůže kontaktovat.
+5.  **Vysvětlení:** Port forwarding přichází na síťovou kartu `enp0s3` (případně `eth0`, IP `10.0.2.15`). Váš server ale tuto kartu ignoruje a "poslouchá" jen na vnitřním `lo` (127.0.0.1). Proto ho VirtualBox router nemůže kontaktovat.

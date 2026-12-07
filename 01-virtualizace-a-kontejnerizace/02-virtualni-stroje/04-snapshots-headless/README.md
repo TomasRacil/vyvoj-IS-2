@@ -18,7 +18,7 @@ Představte si, že jdete editovat kritický konfigurační soubor. Pokud uděl�
    VBoxManage list runningvms
 
    # Vytvoření snapshotu  
-   VBoxManage snapshot "Ubuntu-Server" take "Funkcni-SSH-Config" --description "Stav po nastaveni klicu a site"
+   VBoxManage snapshot "myserver" take "Funkcni-SSH-Config" --description "Stav po nastaveni klicu a site"
    ```
 
 Teď můžete server klidně rozbít (např. `sudo rm -rf --no-preserve-root /`). Pro obnovu stačí vypnout VM a vrátit se ke snapshotu.
@@ -41,10 +41,10 @@ Pokud chcete server vypnout a nefunguje SSH (nebo ho chcete "vyrvat ze zásuvky"
 
 ```shell
 # Graceful shutdown (jako stisknutí tlačítka vypnout)  
-VBoxManage controlvm "Ubuntu-Server" acpipowerbutton
+VBoxManage controlvm "myserver" acpipowerbutton
 
 # Hard shutdown (vytržení ze zásuvky)  
-VBoxManage controlvm "Ubuntu-Server" poweroff
+VBoxManage controlvm "myserver" poweroff
 ```
 
 ## **Úkoly**
@@ -52,7 +52,7 @@ VBoxManage controlvm "Ubuntu-Server" poweroff
 ---
 
 ### 1. Úkol: Princip Snapshotů
-Njelepší způsob jak pochopit sílu snapshotů je server nenávratně poškodit. V reálném světě by to znamenalo přeinstalaci, ve virtuálním světě je to otázka 5 sekund.
+Nejlepší způsob jak pochopit sílu snapshotů je server nenávratně poškodit. V reálném světě by to znamenalo přeinstalaci, ve virtuálním světě je to otázka 5 sekund.
 
   * **Zadání:**
     1.  Vytvořte si snapshot s názvem "Funkcni-System" (pokud ho ještě nemáte).
@@ -73,7 +73,7 @@ Headless režim není jen o tom, že nevidíte okno. Je to o tom, že server bě
 * **Zadání:**
     1.  Spusťte VM v **Headless režimu** (`Shift + Start`).
     2.  Jakmile naběhne (ikona ve VirtualBoxu zezelená), **zavřete celé okno aplikace VirtualBox**. (Nebojte se, VirtualBox se jen zeptá, zda nechat VM běžet na pozadí – potvrďte to).
-    3.  Nyní máte v počítači aktivni server.
+    3.  Nyní máte v počítači aktivní server.
     4.  **Cíl:** Připojte se k němu přes terminál (`ssh myserver`) a vytvořte soubor `touch jsem_zde.txt`.
     5.  Až poté znovu otevřete aplikaci VirtualBox, připojte se k obrazovce serveru (tlačítko Show) a zkontrolujte, že soubor existuje.
 
@@ -115,7 +115,8 @@ VirtualBox umí vytvořit tzv. **Linked Clone (Propojený klon)**. Ten sdílí d
             sudo systemd-machine-id-setup
             sudo reboot
             ```
-        *   **Krok 2: Společná síť.** Změňte nastavení sítě obou strojů na **Internal Network** (Vnitřní síť) nebo vytvořte **NAT Network**.
+        *   **Krok 2: Společná síť.** Změňte nastavení sítě obou strojů na **Internal Network** (Vnitřní síť) nebo **NAT Network**.
+            * *Tip: Pokud zvolíte **NAT Network**, musíte ji nejprve vytvořit v hlavním okně VirtualBoxu (`File -> Tools -> Network Manager -> NAT Networks -> Create`), jinak bude rozbalovací nabídka prázdná.*
             * *Tip: Pokud zvolíte Internal Network, možná budete muset nastavit IP adresy ručně, protože tam neběží DHCP server.*
     7.  **Cíl:**
       * Zjistěte IP adresu Serveru A (`ip a`).
